@@ -1,5 +1,4 @@
 ---
-import { Button } from '@/components/ui/button'
 import { HamburgerMenu, HamburgerMenuItem } from '@/components/ui/hamburger-menu'
 import { getTransLink } from '../utils/i18n'
 import { getHref } from '../utils/getHref'
@@ -7,11 +6,10 @@ import LanguageSwitcher from './LanguageSwitcher.astro'
 const { language, translate, langSwitch, siteSettings } = Astro.props
 
 const navigation = siteSettings.navigation.length ? siteSettings.navigation : []
-const glassButton = 'button--glass h-auto rounded-sm bg-black/20 font-normal text-white backdrop-blur-sm hover:bg-black/20 hover:text-white'
-const hamburgerLine = 'block h-0.5 w-full bg-white duration-300'
+const hamburgerLine = 'block h-0.5 w-full bg-black duration-300'
 ---
 
-<header class="absolute top-0 right-0 left-0 border-b border-border z-50" id="header">
+<header class="top-0 right-0 left-0 border-b border-border z-50 bg-white" id="header">
   <HamburgerMenu
     class="bg-transparent"
     triggerLabel="Toggle Navigation"
@@ -26,10 +24,10 @@ const hamburgerLine = 'block h-0.5 w-full bg-white duration-300'
 
     <!-- Desktop navigation -->
     <nav slot="actions" class="hidden md:block">
-      <ul class="flex items-center justify-center text-[0.81rem] leading-[calc(2/1.5)] text-white">
+      <ul class="flex items-center justify-center text-[0.81rem] leading-[calc(2/1.5)] text-black">
         {navigation.map((navItem) => (
           <li>
-            <a href={getHref(navItem.url)} class="block px-4 py-2 capitalize hover:opacity-80">
+            <a href={getHref(navItem.url)} class="block whitespace-nowrap px-4 py-2 capitalize hover:opacity-80">
               {navItem.label}
             </a>
           </li>
@@ -40,14 +38,6 @@ const hamburgerLine = 'block h-0.5 w-full bg-white duration-300'
     <!-- Right side -->
     <div slot="actions" class="flex items-center gap-4 md:justify-self-end">
       <LanguageSwitcher langSwitch={langSwitch} language={language} />
-      <Button
-        as="a"
-        href={getTransLink(language, ``)}
-        variant="ghost"
-        class:list={[glassButton, 'hidden px-3 py-1.5 text-sm md:inline-flex']}
-      >
-        {translate.becomeMember}
-      </Button>
     </div>
 
     <!-- Hamburger icon -->
@@ -66,17 +56,5 @@ const hamburgerLine = 'block h-0.5 w-full bg-white duration-300'
         {navItem.label}
       </HamburgerMenuItem>
     ))}
-
-    <!-- Mobile CTA at bottom -->
-    <div>
-      <Button
-        as="a"
-        href={getTransLink(language, ``)}
-        variant="ghost"
-        class:list={[glassButton, 'inline px-6 py-3 text-lg']}
-      >
-        {translate.becomeMember}
-      </Button>
-    </div>
   </HamburgerMenu>
 </header>
