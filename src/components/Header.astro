@@ -18,8 +18,12 @@ const hamburgerLine = 'block h-0.5 w-full bg-black duration-300'
     panelClass="fixed inset-0 h-auto bg-primary p-0 text-2xl text-white shadow-none transition-transform duration-300 data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full data-[starting-style]:transition-none md:hidden [&>nav]:justify-center [&_[data-slot=hamburger-menu-items]]:items-center [&_[data-slot=hamburger-menu-items]]:gap-8"
   >
     <!-- Logo -->
-    <a slot="brand" class="block" href={getTransLink(language, `/`)}>
-      <img src={siteSettings.logo.filename} alt={siteSettings.logo.alt} />
+    <a slot="brand" class="flex items-center" href={getTransLink(language, `/`)}>
+      <img
+        src={siteSettings.logo.filename}
+        alt={siteSettings.logo.alt}
+        class="h-12 w-auto object-contain md:h-14"
+      />
     </a>
 
     <!-- Desktop navigation -->
